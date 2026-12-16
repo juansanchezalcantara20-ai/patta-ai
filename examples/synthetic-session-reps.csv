@@ -1,0 +1,9 @@
+session_id,created_at,exercise_id,side,source,synthetic,metrics_version,model,unit,rep,start_ms,peak_ms,end_ms,duration_ms,out_ms,return_ms,hold_ms,amplitude,rom,peak_velocity_per_s,complete,incomplete_reason,discarded,mean_confidence,compensations
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,1,2967,4267,5300,2333,1300,1033,733,28.52,26.45,57.6,true,,,0.96,
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,2,6533,7733,8700,2167,1200,967,733,26.45,24.23,46.4,true,,,0.96,
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,3,9967,10933,12367,2400,967,1433,867,29.41,27.26,54.1,true,,,0.96,
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,4,13733,14200,15000,1267,467,800,733,11.02,8.78,42.2,false,low_amplitude,,0.96,
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,5,16400,17433,18600,2200,1033,1167,833,27.85,25.69,52.2,true,,,0.96,knee_bend
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,6,19600,20033,20567,967,433,533,300,23.47,21.36,84.2,true,,,0.96,
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,7,21833,22933,24167,2333,1100,1233,733,28.50,26.24,45.9,true,,,0.96,
+e8bda0b7-832b-41f9-985d-fc6585d01be2,2026-12-16T16:51:41.148Z,heel_raise_bilateral,right,demo,true,1.0.0,,pct_shank,8,25367,26500,27600,2233,1133,1100,767,26.97,24.99,48.4,true,,,0.96,

@@ -123,7 +123,8 @@ function figureAt(script: string, a: number, comp: number, sway: number): { fig:
 /** Frontal figure facing the camera (subject's right appears on image left). */
 function frontalFigure(script: string, a: number, comp: number, sway: number): Figure {
   const cx = 0.5, gy = 0.9, half = 0.055, L = S + TH;
-  let lift = 0, shift = 0, lean = comp * 1.2, kneeIn = 0;
+  const lean = comp * 1.2;
+  let lift = 0, shift = 0, kneeIn = 0;
   if (script === 'lat_step') { lift = (a / 100) * TR - 0.06; kneeIn = comp * 0.004; }
   if (script === 'weight_shift') shift = -(a / 100) * L; // toward the subject's right (image left)
   shift += (sway / 100) * L;

@@ -1,4 +1,4 @@
-import type { CameraView, PoseLandmark, Side, SignalId, SignalUnit } from '@/types';
+import type { CameraView, Lang, PoseLandmark, Side, SignalId, SignalUnit } from '@/types';
 import { idx, other, toPx, type Pt } from '@/engine/pose/landmarks';
 import { angle3, angleBetween, dist, inclinationFromVertical, mid, signedAngle, sub } from './geometry';
 
@@ -22,7 +22,14 @@ export const SIGNALS: Record<SignalId, { unit: SignalUnit; label: { es: string; 
   knee_frontal: { unit: 'pct_leg', label: { es: 'Desviación frontal de rodilla (% long. de extremidad)', en: 'Frontal knee deviation (% leg length)' } },
 };
 
-export const unitLabel = (u: SignalUnit): string => (u === 'deg' ? '°' : u === 'pct_shank' ? '% pierna' : u === 'pct_trunk' ? '% tronco' : '% extremidad');
+let currentLang: Lang = 'es';
+/** Sets the language used by unitLabel() when no explicit language is passed. */
+export const setUnitLang = (l: Lang) => { currentLang = l; };
+const UNIT: Record<SignalUnit, Record<Lang, string>> = {
+  deg: { es: '°', en: '°' }, pct_shank: { es: '% pierna', en: '% shank' },
+  pct_leg: { es: '% extremidad', en: '% leg' }, pct_trunk: { es: '% tronco', en: '% trunk' },
+};
+export const unitLabel = (u: SignalUnit, lang: Lang = currentLang): string => UNIT[u][lang];
 
 export type SignalValues = Partial<Record<SignalId, number | null>>;
 

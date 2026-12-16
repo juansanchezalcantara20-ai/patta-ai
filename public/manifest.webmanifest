@@ -1,0 +1,11 @@
+{
+  "name": "ReMotion AI",
+  "short_name": "ReMotion",
+  "description": "Privacy-first movement tracking for ankle rehabilitation exercises (experimental).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#0b1e3a",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

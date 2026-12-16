@@ -24,7 +24,8 @@ export function generateObservations(input: {
   const { exercise: ex, params: p, metrics: m, quality: q, reps, calibration, pain } = input;
   const out: MovementObservation[] = [];
   const conf = Math.round(q.meanConfidence * q.coverage * 100) / 100;
-  const u = ex.primary ? unitLabel(ex.primary.unit) : '';
+  const u = ex.primary ? unitLabel(ex.primary.unit, 'es') : '';
+  const ue = ex.primary ? unitLabel(ex.primary.unit, 'en') : '';
   const add = (o: Omit<MovementObservation, 'confidence'> & { confidence?: number }) => out.push({ confidence: conf, ...o });
 
   // Safety first (self-reported; independent from the camera).
@@ -74,17 +75,17 @@ export function generateObservations(input: {
   }
   add({ id: 'summary', kind: 'info', metric: 'reps', rule: 'descriptive', threshold: null, value: m.repsTotal, evidence: {},
     text: { es: `${m.repsTotal} repeticiones registradas (${m.repsComplete} completas)` + (m.romMean !== null ? `; recorrido medio estimado ${f1(m.romMean)}${u}.` : '.'),
-      en: `${m.repsTotal} repetitions registered (${m.repsComplete} complete)` + (m.romMean !== null ? `; mean estimated excursion ${f1(m.romMean)}${u}.` : '.') } });
+      en: `${m.repsTotal} repetitions registered (${m.repsComplete} complete)` + (m.romMean !== null ? `; mean estimated excursion ${f1(m.romMean)}${ue}.` : '.') } });
 
   const inc = reps.filter((r) => !r.discarded && !r.complete);
   if (inc.length) add({ id: 'incomplete', kind: 'review', metric: 'amplitude', rule: 'amplitude < min amplitude OR no full return', threshold: p.minAmplitude, value: inc.length, evidence: { reps: inc.map((r) => r.index) },
-    text: { es: `${inc.length} repetición(es) quedaron incompletas según el umbral mínimo configurado (${f1(p.minAmplitude)}${u}) o sin retorno completo.`, en: `${inc.length} repetition(s) were incomplete per the configured minimum (${f1(p.minAmplitude)}${u}) or lacked a full return.` } });
+    text: { es: `${inc.length} repetición(es) quedaron incompletas según el umbral mínimo configurado (${f1(p.minAmplitude)}${u}) o sin retorno completo.`, en: `${inc.length} repetition(s) were incomplete per the configured minimum (${f1(p.minAmplitude)}${ue}) or lacked a full return.` } });
 
   if (p.targetRom && m.amplitudeMean !== null) {
     const met = m.amplitudeMean >= p.targetRom;
     add({ id: 'rom_target', kind: met ? 'goal_met' : 'review', metric: 'amplitude_mean', rule: 'mean amplitude vs configured target', threshold: p.targetRom, value: m.amplitudeMean, evidence: { reps: reps.filter((r) => r.complete && r.amplitude < p.targetRom!).map((r) => r.index) },
-      text: met ? { es: `El rango observado (${f1(m.amplitudeMean)}${u}) alcanzó el objetivo configurado (${f1(p.targetRom)}${u}).`, en: `Observed range (${f1(m.amplitudeMean)}${u}) reached the configured target (${f1(p.targetRom)}${u}).` }
-        : { es: `El rango observado (${f1(m.amplitudeMean)}${u}) fue menor que el objetivo configurado (${f1(p.targetRom)}${u}).`, en: `Observed range (${f1(m.amplitudeMean)}${u}) was below the configured target (${f1(p.targetRom)}${u}).` } });
+      text: met ? { es: `El rango observado (${f1(m.amplitudeMean)}${u}) alcanzó el objetivo configurado (${f1(p.targetRom)}${u}).`, en: `Observed range (${f1(m.amplitudeMean)}${ue}) reached the configured target (${f1(p.targetRom)}${ue}).` }
+        : { es: `El rango observado (${f1(m.amplitudeMean)}${u}) fue menor que el objetivo configurado (${f1(p.targetRom)}${u}).`, en: `Observed range (${f1(m.amplitudeMean)}${ue}) was below the configured target (${f1(p.targetRom)}${ue}).` } });
   }
   if (p.targetReps) {
     const met = m.repsComplete >= p.targetReps;
