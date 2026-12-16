@@ -2,6 +2,7 @@
   <img src="public/favicon.svg" width="84" alt="Logotipo de ReMotion AI" />
 </p>
 <h1 align="center">ReMotion AI</h1>
+<p align="center"><a href="https://github.com/juansanchezalcantara20-ai/patta-ai/actions/workflows/deploy.yml"><img src="https://github.com/juansanchezalcantara20-ai/patta-ai/actions/workflows/deploy.yml/badge.svg" alt="CI and deploy status" /></a> <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0" /></p>
 <p align="center"><strong>Transformamos el movimiento en conocimiento.</strong><br/>
 Seguimiento de ejercicios de rehabilitación del esguince de tobillo, de código abierto y procesado en tu dispositivo, con visión computacional, biomecánica y analítica de datos.</p>
 

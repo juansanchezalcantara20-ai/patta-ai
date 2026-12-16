@@ -2,6 +2,7 @@
   <img src="public/favicon.svg" width="84" alt="ReMotion AI logo" />
 </p>
 <h1 align="center">ReMotion AI</h1>
+<p align="center"><a href="https://github.com/juansanchezalcantara20-ai/patta-ai/actions/workflows/deploy.yml"><img src="https://github.com/juansanchezalcantara20-ai/patta-ai/actions/workflows/deploy.yml/badge.svg" alt="CI and deploy status" /></a> <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0" /></p>
 <p align="center"><strong>Turning recovery into measurable progress.</strong><br/>
 Open-source, on-device movement tracking for ankle-sprain rehabilitation exercises, using computer vision, biomechanics and movement analytics.</p>
 
