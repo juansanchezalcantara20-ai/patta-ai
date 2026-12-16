@@ -14,6 +14,8 @@ Seguimiento de ejercicios de rehabilitación del esguince de tobillo, de código
   <a href="DISCLAIMER.md">Aviso</a>
 </p>
 
+<p align="center"><strong>▶ <a href="https://juansanchezalcantara20-ai.github.io/patta-ai/">Abrir la aplicación</a></strong>: prueba la demostración sintética en tu navegador; no se sube nada.</p>
+
 > **Proyecto experimental: no es un dispositivo médico.** ReMotion AI no diagnostica, no prescribe y no sustituye a tu fisioterapeuta ni a tu médico. **No** ha sido validado clínicamente. Lee el [aviso](DISCLAIMER.md).
 
 ![Pantalla de resultados con análisis por repetición (datos sintéticos de demostración)](docs/screenshots/04-results.png)

@@ -14,6 +14,8 @@ Open-source, on-device movement tracking for ankle-sprain rehabilitation exercis
   <a href="DISCLAIMER.md">Disclaimer</a>
 </p>
 
+<p align="center"><strong>▶ <a href="https://juansanchezalcantara20-ai.github.io/patta-ai/">Open the live app</a></strong> — try the synthetic demo in your browser, nothing is uploaded.</p>
+
 > **Experimental project — not a medical device.** ReMotion AI does not diagnose, does not prescribe and does not replace a physiotherapist or physician. It has **not** been clinically validated. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ![Results screen with per-repetition analysis (synthetic demo data)](docs/screenshots/04-results.png)

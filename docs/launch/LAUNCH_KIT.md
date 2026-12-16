@@ -1,7 +1,7 @@
 # Launch kit
 
 Ready-to-use texts. Every claim below matches the [test report](../TEST_REPORT.md); please keep the caveats when editing.
-Replace `<REPO_URL>` / `<DEMO_URL>` with the real links **after** verifying them.
+Live app (verified 2026-12-16): https://juansanchezalcantara20-ai.github.io/patta-ai/ · Repository: https://github.com/juansanchezalcantara20-ai/patta-ai
 
 ## 1. GitHub repository description (≤ 350 chars)
 > Open-source, on-device movement tracking for ankle-sprain rehab exercises: computer vision (MediaPipe), biomechanics, rep counting, explainable feedback and analytics. Experimental — not a medical device.
@@ -28,7 +28,9 @@ Topics: `computer-vision` `pose-estimation` `mediapipe` `rehabilitation` `physio
 >
 > Si eres fisioterapeuta, especialista en biomecánica o ingeniero y quieres revisar las reglas o colaborar con la validación, me encantaría conversar.
 >
-> Código y documentación: <REPO_URL>
+> Pruébalo: https://juansanchezalcantara20-ai.github.io/patta-ai/
+>
+> Código y documentación: https://github.com/juansanchezalcantara20-ai/patta-ai
 >
 > La idea de analizar la técnica cuadro por cuadro se inspiró en el concepto «Form Check con IA» de Miss Yera (@soymissyera).
 >
@@ -41,7 +43,7 @@ Topics: `computer-vision` `pose-estimation` `mediapipe` `rehabilitation` `physio
 >
 > It is not a medical device and it is not clinically validated. The engine is verified on synthetic sequences; real-world validation with reference instruments is the next step, and the limitations are documented openly.
 >
-> Feedback from physiotherapists and engineers is very welcome: <REPO_URL>
+> Feedback from physiotherapists and engineers is very welcome: https://github.com/juansanchezalcantara20-ai/patta-ai
 >
 > #ComputerVision #AI #DataAnalytics #DataGovernance #DigitalHealth #SoftwareEngineering #OpenSource
 

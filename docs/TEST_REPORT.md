@@ -48,6 +48,9 @@ Input: a 6-second, 30 fps video built from **one still photograph** of a standin
 
 Wall time for the 181-frame analysis was about 80 s in headless software rendering. This is not representative of a phone or laptop with a GPU; **no performance benchmark on real devices has been run.**
 
+## 4b. Deployment check
+On 2026-12-16 the GitHub Actions run for the deploy commit finished with `verify` and `deploy` green. The published site at https://juansanchezalcantara20-ai.github.io/patta-ai/ returned HTTP 200, the synthetic demo flow ran through to the results page in headless Chromium, and the deployed pose models matched the SHA-256 of the files in the repository. Camera capture on the deployed site has not been exercised on a physical device.
+
 ## 5. Not tested
 - Real people performing the exercises; any comparison with goniometer, inclinometer, IMU or motion capture.
 - Safari / iOS, Firefox, Android Chrome on physical devices (only desktop Chromium was automated).
