@@ -36,6 +36,8 @@ The author's recovery is the inspiration, not evidence: nothing here is presente
 | **Recorded video analysis** | Upload a video; frames are analysed at their real timestamps. Interactive replay synchronised with the signal chart and repetition markers. |
 | **Demo mode** | A computer-generated figure with scripted movement, always labelled as synthetic, so anyone can try the full flow without filming themselves. |
 | **Exercise library** | 21 ankle exercises (mobility, resistance band, functional, balance) with purpose, setup, camera view, measurable signals, limitations, references and an educational anatomy diagram. |
+| **My case and report** | Answer a short intake and optionally let the app read your report *on your device* (text PDF or pasted text). It lists the exercises the report mentions and drafts a plan you confirm with your professional. Experimental; it matches words, it does not interpret your injury. |
+| **Movement animation and countdown** | A looping schematic of each exercise, and a configurable countdown before a camera capture starts measuring. |
 | **Explainable feedback** | Rule-based observations, each with its metric, rule, threshold, time evidence and confidence. Never tells you to push harder. |
 | **Analytics dashboard** | History, trends between *comparable* sessions only, adherence, self-reported pain, data quality, bilateral view and a two-session comparator. |
 | **Exports** | Per-repetition CSV, structured JSON, printable session/history/physiotherapist reports, and an annotated video (including 1080×1920 vertical) with optional face pixelation. |

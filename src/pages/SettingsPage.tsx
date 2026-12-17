@@ -31,7 +31,8 @@ export default function SettingsPage() {
             <Field label={t('Tema', 'Theme')}><select className={inputCls} value={prefs.theme} onChange={(e) => setPrefs({ theme: e.target.value as 'light' | 'dark' | 'system' })}><option value="system">{t('Sistema', 'System')}</option><option value="light">{t('Claro', 'Light')}</option><option value="dark">{t('Oscuro', 'Dark')}</option></select></Field>
             <Field label={t('Lado por defecto', 'Default side')}><select className={inputCls} value={prefs.defaultSide} onChange={(e) => setPrefs({ defaultSide: e.target.value as 'left' | 'right' })}><option value="right">{t('Derecho', 'Right')}</option><option value="left">{t('Izquierdo', 'Left')}</option></select></Field>
           </div>
-          <div className="mt-3">{check(t('Sonido al completar una repetición', 'Sound when a repetition completes'), prefs.sound, (v) => setPrefs({ sound: v }))}</div>
+          <div className="mt-3">{check(t('Sonido en la cuenta regresiva y al completar una repetición', 'Sound on the countdown and when a repetition completes'), prefs.sound, (v) => setPrefs({ sound: v }))}</div>
+          <div className="mt-3 max-w-xs"><Field label={t('Cuenta regresiva antes de medir (cámara)', 'Countdown before measuring (camera)')} hint={t('tiempo para colocarte frente a la cámara', 'time to get in front of the camera')}><select className={inputCls} value={prefs.countdownS} onChange={(e) => setPrefs({ countdownS: Number(e.target.value) })} data-testid="countdown-select">{[0, 3, 5, 10, 15].map((n) => <option key={n} value={n}>{n === 0 ? t('Sin cuenta regresiva', 'No countdown') : `${n} s`}</option>)}</select></Field></div>
         </Card>
         <Card>
           <h2 className="mb-3 font-semibold">{t('Visión computacional', 'Computer vision')}</h2>

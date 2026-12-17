@@ -6,6 +6,14 @@ Methodology changes are tracked separately by `METRICS_VERSION`; persisted data 
 
 ## [Unreleased]
 
+### Added
+- **My case and report** (`/intake`): self-reported injury context (date, side, therapy sessions, weight bearing, pain, warning signs) stored only on the device.
+- On-device report reader: extracts the text of a PDF (pdf.js, no upload, no OCR) or pasted text, lists the catalogue exercises it mentions with the quoted sentence, flags mentions that carry a restriction, and quotes sentences that look like precautions. The report text is never stored.
+- Experimental, conservative orientation: exercise groups commonly included by clinical guidelines, shown according to self-reported tolerance, to discuss with a professional. Nothing is shown with warning signs, without a professional assessment, or in the first three days.
+- Selected exercises go to the plan as an unconfirmed **draft**; real capture stays locked until the user confirms a professional indicated them.
+- Looping schematic animation of each exercise (exercise sheet and session setup), with pause control and reduced-motion support.
+- Configurable countdown (0–15 s, default 5) before a live camera capture starts measuring and recording, with optional beeps.
+
 ## [0.1.0] - 2026-12-16
 
 First public release. Experimental; not a medical device; not clinically evaluated. `METRICS_VERSION` 1.0.0, `SCHEMA_VERSION` 1.

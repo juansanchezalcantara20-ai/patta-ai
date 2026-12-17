@@ -45,6 +45,11 @@ test.describe('real pose model', () => {
     await addToPlan(page, 'balance_double');
     await page.goto('/#/session/balance_double?mode=camera');
     await page.getByTestId('start-session').click();
+    // Nothing is measured during the countdown; it then disappears and tracking starts.
+    await expect(page.getByTestId('countdown')).toBeVisible({ timeout: 120_000 });
+    await expect(page.getByTestId('finish-capture')).toBeDisabled();
+    await page.screenshot({ path: 'test-results/real-camera-countdown.png' });
+    await expect(page.getByTestId('countdown')).toBeHidden({ timeout: 60_000 });
     await expect(page.getByTestId('hud-status')).toHaveAttribute('data-status', 'tracking', { timeout: 120_000 });
     await page.waitForTimeout(4000);
     await page.screenshot({ path: 'test-results/real-camera-live.png' });

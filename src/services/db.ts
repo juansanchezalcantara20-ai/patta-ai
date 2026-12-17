@@ -1,5 +1,5 @@
 import { openDB, type IDBPDatabase } from 'idb';
-import { SCHEMA_VERSION, type ExercisePlan, type Session } from '@/types';
+import { SCHEMA_VERSION, type ExercisePlan, type IntakeProfile, type Session } from '@/types';
 
 /** All data lives in the browser (IndexedDB). Nothing is uploaded anywhere. */
 const DB_NAME = 'remotion-ai';
@@ -28,6 +28,10 @@ export const deleteVideo = async (sessionId: string) => { await (await db()).del
 export const EMPTY_PLAN: ExercisePlan = { schemaVersion: SCHEMA_VERSION, professionalConfirmed: false, professionalName: '', updatedAt: '', items: [] };
 export const getPlan = async (): Promise<ExercisePlan> => ((await (await db()).get('kv', 'plan')) as ExercisePlan | undefined) ?? EMPTY_PLAN;
 export const savePlan = async (p: ExercisePlan) => { await (await db()).put('kv', { ...p, updatedAt: new Date().toISOString() }, 'plan'); };
+
+export const EMPTY_INTAKE: IntakeProfile = { schemaVersion: SCHEMA_VERSION, updatedAt: '', injuryDate: null, side: 'right', evaluatedByProfessional: false, inTherapy: false, therapySessions: null, weightBearing: 'partial', painNow: null, redFlags: [] };
+export const getIntake = async (): Promise<IntakeProfile | null> => ((await (await db()).get('kv', 'intake')) as IntakeProfile | undefined) ?? null;
+export const saveIntake = async (p: IntakeProfile) => { await (await db()).put('kv', { ...p, updatedAt: new Date().toISOString() }, 'intake'); };
 
 /** Irreversibly removes every locally stored record, video and preference. */
 export async function wipeAll() {

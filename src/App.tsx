@@ -12,6 +12,7 @@ const ResultsPage = lazy(() => import('@/pages/ResultsPage'));
 const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
 const ComparePage = lazy(() => import('@/pages/ComparePage'));
 const PlanPage = lazy(() => import('@/pages/PlanPage'));
+const IntakePage = lazy(() => import('@/pages/IntakePage'));
 const ReportPage = lazy(() => import('@/pages/ReportPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
@@ -41,6 +42,7 @@ export default function App() {
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/plan" element={<PlanPage />} />
+              <Route path="/intake" element={<IntakePage />} />
               <Route path="/report/:id" element={<ReportPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="/about" element={<AboutPage />} />

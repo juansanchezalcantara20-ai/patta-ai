@@ -23,6 +23,7 @@ export function CameraCapture({ exercise, side, params, onDone, onCancel }: Capt
   const [sideHint, setSideHint] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [ar, setAr] = useState(0.75);
+  const [count, setCount] = useState<number | null>(null);
   const ctl = useRef<{ an: SessionAnalyzer; provider: MediaPipePoseProvider; stream: MediaStream; rec: MediaRecorder | null; chunks: Blob[]; stop: boolean } | null>(null);
 
   useEffect(() => {
@@ -50,25 +51,37 @@ export function CameraCapture({ exercise, side, params, onDone, onCancel }: Capt
       const an = new SessionAnalyzer({ exercise, side, params, filter: prefs.filter, minVisibility: prefs.minVisibility });
       let rec: MediaRecorder | null = null; const chunks: Blob[] = [];
       if (prefs.keepVideos && typeof MediaRecorder !== 'undefined') {
-        try { rec = new MediaRecorder(stream); rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); }; rec.start(1000); } catch { rec = null; }
+        try { rec = new MediaRecorder(stream); rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); }; } catch { rec = null; }
       }
       ctl.current = { an, provider, stream, rec, chunks, stop: false };
       try { wake = await (navigator as unknown as { wakeLock?: { request: (k: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock?.request('screen') ?? null; } catch { wake = null; }
       setPhase('running');
-      const t0 = performance.now();
+      // Countdown: the pose is tracked and drawn, but nothing is measured or recorded until it ends.
+      const cdMs = Math.max(0, prefs.countdownS) * 1000;
+      const tReady = performance.now();
+      let t0 = tReady, started = false, shown = -1;
+      const begin = (at: number) => { started = true; t0 = at; setCount(null); try { rec?.start(1000); } catch { /* recording unavailable */ } if (prefs.sound && cdMs > 0) beep(1320, 260); };
+      if (cdMs === 0) begin(tReady);
       let lastTime = -1, lastHud = 0, hintChecked = 0;
       const cv = canvas.current!; const ctx = cv.getContext('2d')!;
       const loop = () => {
         if (cancelled || ctl.current?.stop) return;
         if (v.readyState >= 2 && v.currentTime !== lastTime && v.videoWidth > 0) {
           lastTime = v.currentTime;
-          const now = performance.now() - t0;
+          const abs = performance.now();
+          if (!started) {
+            const left = cdMs - (abs - tReady);
+            if (left <= 0) begin(abs);
+            else { const c = Math.ceil(left / 1000); if (c !== shown) { shown = c; setCount(c); if (prefs.sound && c <= 3) beep(660, 120); } }
+          }
           if (cv.width !== v.videoWidth) { cv.width = v.videoWidth; cv.height = v.videoHeight; }
           let lms: ReturnType<typeof provider.detect>;
-          try { lms = provider.detect(v, now); } catch { lms = null; }
-          const s = an.push({ t: now, landmarks: lms, width: v.videoWidth, height: v.videoHeight });
+          try { lms = provider.detect(v, abs - tReady); } catch { lms = null; }
           ctx.clearRect(0, 0, cv.width, cv.height);
           drawPose(ctx, lms, 0, 0, cv.width, cv.height, { side, minVisibility: prefs.minVisibility });
+          if (!started) { raf = requestAnimationFrame(loop); return; }
+          const now = abs - t0;
+          const s = an.push({ t: now, landmarks: lms, width: v.videoWidth, height: v.videoHeight });
           if (s.newRep && prefs.sound) beep();
           if (now - lastHud > 100 || s.newRep) {
             setSnap(s); setPeople(provider.lastPersonCount); lastHud = now;
@@ -124,6 +137,12 @@ export function CameraCapture({ exercise, side, params, onDone, onCancel }: Capt
         <video ref={video} muted playsInline onLoadedMetadata={(e) => setAr(e.currentTarget.videoWidth / Math.max(1, e.currentTarget.videoHeight))} className="block h-auto w-full" style={{ transform: tf }} />
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" style={{ transform: tf }} aria-label={t('Esqueleto detectado sobre la cámara', 'Detected skeleton over the camera')} />
         {phase === 'starting' && <div className="absolute inset-0 flex items-center justify-center bg-navy-950/80 p-4 text-center text-sm font-medium text-white" role="status"><Camera size={18} className="mr-2" aria-hidden />{step}</div>}
+        {phase === 'running' && count !== null && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-navy-950/45 text-white" role="timer" aria-live="assertive" data-testid="countdown">
+            <span className="text-8xl font-extrabold tabular-nums drop-shadow-lg">{count}</span>
+            <span className="mt-2 rounded-full bg-navy-950/70 px-3 py-1 text-sm font-semibold">{t('Colócate en la posición inicial', 'Get into the start position')}</span>
+          </div>
+        )}
         {snap?.status === 'low_confidence' && (
           <div className="absolute inset-x-3 top-3 rounded-xl bg-red-700/95 p-3 text-sm font-semibold text-white" role="alert">
             {t('Evaluación en pausa: no es posible medir correctamente. Ajusta el encuadre o la luz.', 'Evaluation paused: cannot measure reliably. Adjust framing or lighting.')}
@@ -135,8 +154,8 @@ export function CameraCapture({ exercise, side, params, onDone, onCancel }: Capt
         {people > 1 && <Notice tone="warn">{t('Se detecta más de una persona. Se sigue a la persona principal; para mejores mediciones deja a una sola en el encuadre.', 'More than one person detected. The main subject is tracked; for better measurements keep only one person in frame.')}</Notice>}
         {sideHint && <Notice tone="warn">{t('El lado contrario se ve mejor que el seleccionado. Verifica el lado o gira para que la pierna evaluada quede hacia la cámara.', 'The opposite side is seen better than the selected one. Check the side or turn so the tested leg faces the camera.')}</Notice>}
         <div className="flex flex-wrap gap-2">
-          <Button onClick={finish} disabled={phase !== 'running'} data-testid="finish-capture"><Square size={16} aria-hidden />{t('Finalizar', 'Finish')}</Button>
-          <Button variant="secondary" onClick={() => ctl.current?.an.recalibrate()} disabled={phase !== 'running'}><RotateCcw size={16} aria-hidden />{t('Recalibrar', 'Recalibrate')}</Button>
+          <Button onClick={finish} disabled={phase !== 'running' || count !== null} data-testid="finish-capture"><Square size={16} aria-hidden />{t('Finalizar', 'Finish')}</Button>
+          <Button variant="secondary" onClick={() => ctl.current?.an.recalibrate()} disabled={phase !== 'running' || count !== null}><RotateCcw size={16} aria-hidden />{t('Recalibrar', 'Recalibrate')}</Button>
           <Button variant="secondary" onClick={() => setFacing(facing === 'user' ? 'environment' : 'user')}><RefreshCcw size={16} aria-hidden />{t('Cambiar cámara', 'Switch camera')}</Button>
           <Button variant="secondary" onClick={() => setMirror(!mirror)} aria-pressed={mirror}><FlipHorizontal2 size={16} aria-hidden />{t('Espejo', 'Mirror')}</Button>
           <Button variant="ghost" onClick={onCancel}><X size={16} aria-hidden />{t('Cancelar', 'Cancel')}</Button>

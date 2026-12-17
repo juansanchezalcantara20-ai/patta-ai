@@ -271,4 +271,21 @@ export interface UserPreferences {
   defaultSide: Side;
   scoreWeights: Record<string, number>;
   minVisibility: number;
+  /** Seconds of countdown before a live camera capture starts measuring. */
+  countdownS: number;
+}
+
+/** Self-reported context of the injury. Sensitive health data: stored only on the device. */
+export type RedFlag = 'cannot_bear_weight' | 'deformity' | 'numb_cold' | 'worsening' | 'calf';
+export interface IntakeProfile {
+  schemaVersion: number;
+  updatedAt: string;
+  injuryDate: string | null;
+  side: Side;
+  evaluatedByProfessional: boolean;
+  inTherapy: boolean;
+  therapySessions: number | null;
+  weightBearing: 'none' | 'partial' | 'full';
+  painNow: number | null;
+  redFlags: RedFlag[];
 }

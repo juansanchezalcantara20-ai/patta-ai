@@ -22,7 +22,7 @@ Topics: `computer-vision` `pose-estimation` `mediapipe` `rehabilitation` `physio
 > 📊 **Data Analytics**: dashboard de evolución que solo compara sesiones realmente comparables.
 > 🗂️ **Data Governance**: métricas versionadas, diccionario de datos y trazabilidad de cada indicador.
 > 🔒 **Privacidad**: todo se procesa en el dispositivo. Sin servidor, sin cuenta, sin rastreadores.
-> 🧪 **Ingeniería de software**: 72 pruebas unitarias, pruebas end-to-end y de accesibilidad, CI/CD.
+> 🧪 **Ingeniería de software**: 85 pruebas unitarias, pruebas end-to-end y de accesibilidad, CI/CD.
 >
 > Lo que **no** es: no es un dispositivo médico, no diagnostica y no reemplaza al fisioterapeuta. Tampoco está validado clínicamente: hoy el motor está verificado con secuencias sintéticas y el siguiente paso es contrastarlo con personas reales e instrumentos de referencia. Lo documenté tal cual, incluidas las limitaciones (por ejemplo, inversión y eversión siguen marcadas como experimentales porque la cámara no las mide con fiabilidad).
 >
@@ -50,7 +50,7 @@ Topics: `computer-vision` `pose-estimation` `mediapipe` `rehabilitation` `physio
 ## 4. Technical summary for AI / ML professionals
 - **Pipeline**: MediaPipe Pose Landmarker (BlazePose GHUM, 33 landmarks, WASM + GPU delegate, self-hosted) → per-frame quality gate (visibility, framing, limb size, jump rejection) → One Euro filter on landmarks (raw preserved) → aspect-correct 2D signals → automatic baseline calibration → hysteresis state machine for repetitions or hold analysis → rule-based observations and a decomposable score.
 - **Design choices**: relative change from a calibrated posture instead of absolute joint angles; monocular z is discarded; no generative model; pose provider is an interface (a seeded synthetic kinematic generator implements it for the demo and tests).
-- **Engineering**: TypeScript engine independent of React; versioned schema and metrics with comparability rules; IndexedDB persistence; strict CSP and a test that fails on any cross-origin request; 72 unit tests, 8 end-to-end tests including axe accessibility checks; CI with GitHub Actions.
+- **Engineering**: TypeScript engine independent of React; versioned schema and metrics with comparability rules; IndexedDB persistence; strict CSP and a test that fails on any cross-origin request; 85 unit tests, 10 end-to-end tests including axe accessibility checks; CI with GitHub Actions.
 - **Honest evaluation status**: verified on synthetic sequences (exact rep count, amplitude MAE < 2 units under landmark noise) and smoke-tested with the real model on a static-person video. No accuracy study on real movement yet; no device benchmarks yet. Inversion/eversion are explicitly experimental, with a test that documents their unreliability.
 
 ## 5. Summary for physiotherapists

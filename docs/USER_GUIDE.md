@@ -28,6 +28,11 @@ La app no prescribe ejercicios. En **Mi plan indicado** registras lo que te indi
 
 La cámara, el análisis de video y el registro manual solo se habilitan para ejercicios que estén en un plan confirmado. La demostración funciona siempre.
 
+### 2b. Mi caso e informe
+Desde «Mi plan» abre **Mi caso e informe**. Indica la fecha de la lesión, cuántas sesiones de terapia llevas, cuánto puedes apoyar, tu dolor actual y si tienes algún signo de alarma. Si quieres, sube tu informe (PDF con texto o .txt) o pega su texto y pulsa **Analizar**: verás los ejercicios que el informe menciona, con la frase citada, y las frases que parecen precauciones. Los PDF escaneados y las fotos no se pueden leer. Marca los ejercicios y pulsa **Agregar al borrador de mi plan**; después revísalos con tu profesional y marca la confirmación en «Mi plan». La sección de orientación es experimental y no es una prescripción.
+
+En la ficha de cada ejercicio y al preparar la sesión verás una **animación** esquemática del movimiento. Al iniciar con cámara hay una **cuenta regresiva** (5 s por defecto; se cambia en Ajustes) y la medición empieza cuando termina.
+
 ### 3. Elegir un ejercicio
 
 En la **biblioteca de ejercicios** cada tarjeta indica la vista de cámara (lateral o frontal) y su estado:
@@ -147,6 +152,11 @@ The app does not prescribe exercises. In **My prescribed plan** you record what 
 4. Press **Save plan**.
 
 Camera, video analysis and manual logging are enabled only for exercises in a confirmed plan. The demo always works.
+
+### 2b. My case and report
+From "My plan" open **My case and report**. Enter the injury date, therapy sessions so far, weight-bearing tolerance, current pain and any warning signs. Optionally upload your report (text PDF or .txt) or paste its text and press **Analyse**: you will see the exercises the report mentions, with the quoted sentence, and sentences that look like precautions. Scanned PDFs and photos cannot be read. Tick exercises and press **Add to my draft plan**; then review them with your professional and tick the confirmation in "My plan". The orientation section is experimental and is not a prescription.
+
+Each exercise sheet and the session setup show a schematic **animation** of the movement. Camera sessions start with a **countdown** (5 s by default; change it in Settings) and measuring begins when it ends.
 
 ### 3. Choosing an exercise
 

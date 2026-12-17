@@ -8,7 +8,7 @@ import { setUnitLang } from '@/engine/biomechanics/signals';
 const KEY = 'remotion.prefs.v1';
 export const DEFAULT_PREFS: UserPreferences = {
   lang: 'es', theme: 'system', onboarded: false, consentAt: null, sound: false, model: 'full',
-  filter: DEFAULT_FILTER, keepVideos: false, defaultSide: 'right', scoreWeights: DEFAULT_WEIGHTS, minVisibility: QUALITY_DEFAULTS.minVisibility,
+  filter: DEFAULT_FILTER, keepVideos: false, defaultSide: 'right', scoreWeights: DEFAULT_WEIGHTS, minVisibility: QUALITY_DEFAULTS.minVisibility, countdownS: 5,
 };
 
 function load(): UserPreferences {

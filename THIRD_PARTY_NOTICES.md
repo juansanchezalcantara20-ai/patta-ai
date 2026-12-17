@@ -12,6 +12,7 @@ ReMotion AI is licensed under Apache-2.0 (see `LICENSE`). It depends on the thir
 | `recharts` | 3.11.3 | MIT | Charts |
 | `idb` | 8.0.4 | ISC | IndexedDB wrapper |
 | `lucide-react` | 1.93.0 | ISC | Icons |
+| `pdfjs-dist` | 6.5.438 | Apache-2.0 | On-device text extraction from PDF reports (Mozilla pdf.js) |
 | `@mediapipe/tasks-vision` | 1.4.0 | Apache-2.0 | Pose Landmarker API and WASM runtime (copied to `public/wasm` at build time; the package ships its own `LICENSE` and `NOTICE`) |
 
 Transitive dependencies of these packages are bundled under their own licences; see `package-lock.json` and each package in `node_modules`.

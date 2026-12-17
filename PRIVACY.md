@@ -16,6 +16,8 @@
 |---|---|---|---|
 | Preferences (language, theme, consent timestamp) | `localStorage` | Always | Delete all local data |
 | Exercise plan, professional notes | IndexedDB | When you save a plan | Delete all local data |
+| Your answers in *My case and report* (injury date, side, therapy sessions, weight bearing, pain, warning signs) | IndexedDB | When you press save | Delete all local data |
+| Medical report you upload or paste | **Not stored.** Read in memory on your device; only the sentence quoted next to an exercise you add is copied into your plan | – | Leave the page |
 | Session metrics, per-repetition records, signal series, self-reported pain/fatigue, notes | IndexedDB | When you save a session | Delete session / all data |
 | Pose landmark track (body keypoints, no image) | IndexedDB | With the session, to allow replay | Delete session / all data |
 | Video | IndexedDB | **Only if you opt in** | Delete session / all data |
@@ -42,6 +44,9 @@ The public demo is served by GitHub Pages. Like any web host, GitHub may log tec
 - **Tú decides qué se conserva.** Las métricas se guardan en tu navegador (IndexedDB). El video **solo** se guarda si lo aceptas expresamente (interruptor en Configuración para sesiones con cámara, casilla al analizar un video cargado); está desactivado por defecto.
 - **Puedes borrar todo.** Elimina sesiones individuales o usa *Configuración → Eliminar todos los datos locales*.
 - **Compartir siempre es una acción tuya.** Las exportaciones son archivos que descargas; nada se envía. Los reportes pueden omitir notas personales y el video exportado puede pixelar la zona del rostro.
+
+### Informe médico
+Si subes o pegas un informe, se lee en la memoria de tu dispositivo (PDF con texto o texto pegado; no hay reconocimiento de imágenes). No se sube ni se guarda. Solo se copia a tu plan la frase citada junto a cada ejercicio que decidas agregar. Tus respuestas del cuestionario se guardan localmente cuando pulsas guardar.
 
 ### Cámara
 La cámara se solicita únicamente al iniciar una sesión con cámara y tras aceptar el consentimiento del onboarding. El flujo se detiene al terminar la sesión.

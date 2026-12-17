@@ -6,6 +6,7 @@ import { CATEGORY_LABEL, EXERCISES, exerciseById } from '@/data/exercises';
 import { refById } from '@/data/references';
 import { SIGNALS } from '@/engine/biomechanics/signals';
 import { getPlan } from '@/services/db';
+import { ExerciseAnimation } from '@/components/ExerciseAnimation';
 import { usePrefs } from '@/i18n';
 import { Badge, Card, LinkButton, Notice, PageTitle } from '@/components/ui';
 import { AnatomyDiagram } from '@/components/AnatomyDiagram';
@@ -60,6 +61,7 @@ export function ExerciseDetailPage() {
         {!manual && <LinkButton to={`/session/${ex.id}?mode=demo`} variant="secondary"><PlayCircle size={16} aria-hidden />{t('Ver demo', 'Watch demo')}</LinkButton>}
         <LinkButton to={`/session/${ex.id}?mode=manual`} variant="secondary"><ClipboardPen size={16} aria-hidden />{t('Registro manual', 'Manual log')}</LinkButton>
       </div>
+      {ex.synth && <Card className="mb-4"><h2 className="mb-3 font-semibold">{t('Así es el movimiento', 'What the movement looks like')}</h2><ExerciseAnimation exercise={ex} side="right" /></Card>}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <h2 className="mb-1 font-semibold">{t('Ficha del ejercicio', 'Exercise sheet')}</h2>

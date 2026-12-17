@@ -7,6 +7,7 @@ import { METRICS_VERSION, SCHEMA_VERSION } from '@/types';
 import { composeSession, EMPTY_PAIN, newId } from '@/engine/session/build';
 import { getPlan, listSessions, saveSession, saveVideo } from '@/services/db';
 import { unitLabel } from '@/engine/biomechanics/signals';
+import { ExerciseAnimation } from '@/components/ExerciseAnimation';
 import { usePrefs } from '@/i18n';
 import { Badge, Button, Card, Field, inputCls, Notice, PageTitle, Scale } from '@/components/ui';
 import { CameraCapture } from '@/features/capture/CameraCapture';
@@ -154,6 +155,8 @@ export default function SessionPage() {
               <li>{t('Ropa ajustada o pierna descubierta y pie descalzo o con calzado contrastado mejoran la detección.', 'Fitted clothing or a bare leg and a bare foot or contrasting footwear improve detection.')}</li>
             </ul>
           )}
+          {effSource !== 'manual' && ex.synth && <details className="mt-4" open={effSource === 'camera'}><summary className="cursor-pointer text-sm font-semibold">{t('Ver cómo es el movimiento', 'See what the movement looks like')}</summary><div className="mt-3"><ExerciseAnimation exercise={ex} side={side} /></div></details>}
+          {effSource === 'camera' && prefs.countdownS > 0 && <p className="mt-3 text-sm" data-testid="countdown-note">{t(`Al iniciar verás una cuenta regresiva de ${prefs.countdownS} s para colocarte; la medición empieza al terminar. Puedes cambiarla en Ajustes.`, `When you start you will see a ${prefs.countdownS} s countdown to get in position; measuring begins when it ends. You can change it in Settings.`)}</p>}
         </Card>
 
         {effSource === 'manual' ? (

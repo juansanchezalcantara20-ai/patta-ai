@@ -282,6 +282,25 @@ Experimental Movement Quality Score: compliance with configured goals, not a rec
 | `reasonNotEvaluable` | `capture_quality`, `insufficient_reps`, `insufficient_data`, `manual` | string? | — | scoring | — | only when not evaluable | none | IDB |
 | `experimental` | Marker | `true` | — | scoring | constant | — | none | IDB |
 
+## IntakeProfile
+
+Self-reported context of the injury (page *My case and report*). Stored in IndexedDB (`kv` → `intake`) until the user deletes local data. **The text of an uploaded or pasted report is processed in memory and never stored**; only a quoted sentence is copied into the `note` of a plan item the user chooses to add.
+
+| Field | Description | Type | Unit | Origin | Calculation | Validation / nulls | Sensitivity | Retention |
+|---|---|---|---|---|---|---|---|---|
+| `schemaVersion` | Schema version | number | – | system | constant | required | none | local, until deleted |
+| `updatedAt` | Last save | ISO string | – | system | set on save | required | none | local, until deleted |
+| `injuryDate` | Date of the injury | `YYYY-MM-DD` \| null | – | user | – | not in the future; null if unknown | sensitive-health | local, until deleted |
+| `side` | Injured ankle | `left` \| `right` | – | user | – | required | sensitive-health | local, until deleted |
+| `evaluatedByProfessional` | A professional has assessed the injury | boolean | – | user | – | required | sensitive-health | local, until deleted |
+| `inTherapy` | Currently attending physiotherapy | boolean | – | user | – | required | sensitive-health | local, until deleted |
+| `therapySessions` | Therapy sessions completed | integer \| null | sessions | user | – | ≥ 0; null if not given; displayed only, never unlocks exercises | sensitive-health | local, until deleted |
+| `weightBearing` | Self-reported weight-bearing tolerance | `none` \| `partial` \| `full` | – | user | – | required | sensitive-health | local, until deleted |
+| `painNow` | Pain right now | integer \| null | 0–10 | user | – | null if not given | sensitive-health | local, until deleted |
+| `redFlags` | Warning signs ticked | string[] | – | user | – | any entry suppresses all suggestions | sensitive-health | local, until deleted |
+
+Derived, not stored: `Orientation` (`src/engine/intake/orientation.ts`, rules version `0.1.0`) and `ReportFindings` (`src/engine/intake/reportParser.ts`).
+
 ## Traceability
 
 Every figure on the dashboard can be followed down to the landmarks it came from:

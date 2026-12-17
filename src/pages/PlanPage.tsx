@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Plus, Trash2 } from 'lucide-react';
+import { FileText, Plus, Trash2 } from 'lucide-react';
 import type { ExercisePlan, PlanItem } from '@/types';
 import { CATEGORY_LABEL, EXERCISES, exerciseById } from '@/data/exercises';
 import { EMPTY_PLAN, getPlan, savePlan } from '@/services/db';
@@ -23,7 +23,8 @@ export default function PlanPage() {
   if (!loaded) return <p role="status">{t('Cargando…', 'Loading…')}</p>;
   return (
     <div className="mx-auto max-w-3xl">
-      <PageTitle title={t('Mi plan indicado', 'My prescribed plan')} subtitle={t('Registra aquí únicamente los ejercicios y objetivos que tu fisioterapeuta o médico te indicó. ReMotion AI no prescribe ni progresa ejercicios.', 'Record here only the exercises and goals your physiotherapist or physician gave you. ReMotion AI does not prescribe or progress exercises.')} />
+      <PageTitle title={t('Mi plan indicado', 'My prescribed plan')} subtitle={t('Registra aquí únicamente los ejercicios y objetivos que tu fisioterapeuta o médico te indicó. ReMotion AI no prescribe ni progresa ejercicios.', 'Record here only the exercises and goals your physiotherapist or physician gave you. ReMotion AI does not prescribe or progress exercises.')} actions={<LinkButton to="/intake" variant="secondary"><FileText size={16} aria-hidden />{t('Mi caso e informe', 'My case and report')}</LinkButton>} />
+      {sp.get('draft') && !plan.professionalConfirmed && <div className="mb-4"><Notice tone="warn" title={t('Borrador pendiente de confirmación', 'Draft awaiting confirmation')}>{t('Se agregaron ejercicios desde «Mi caso e informe». Revísalos con tu fisioterapeuta o médico, quita los que no correspondan y marca la confirmación para poder registrarlos.', 'Exercises were added from "My case and report". Review them with your physiotherapist or physician, remove any that do not apply, and tick the confirmation to be able to log them.')}</Notice></div>}
       <Card className="mb-4 grid gap-3">
         <label className="flex items-start gap-2 text-sm font-medium">
           <input type="checkbox" className="mt-1 h-4 w-4" checked={plan.professionalConfirmed} onChange={(e) => update({ ...plan, professionalConfirmed: e.target.checked })} data-testid="plan-confirm" />

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
-import { addToPlan, onboard, runDemo } from './helpers';
+import { addToPlan, makePdf, onboard, runDemo } from './helpers';
 
 test.describe('ReMotion AI end-to-end', () => {
   test('landing renders and the app makes no third-party requests', async ({ page }) => {
@@ -87,11 +87,59 @@ test.describe('ReMotion AI end-to-end', () => {
     expect(await page.evaluate(() => localStorage.getItem('remotion.prefs.v1'))).not.toContain('"onboarded":true');
   });
 
+  test('intake: reads a report on-device, drafts a plan that still needs professional confirmation', async ({ page }) => {
+    await onboard(page);
+    await page.goto('/#/intake');
+    await expect(page.getByTestId('orientation')).toHaveAttribute('data-status', 'see_professional');
+    await page.getByTestId('flag-numb_cold').check();
+    await expect(page.getByTestId('orientation')).toHaveAttribute('data-status', 'urgent');
+    await expect(page.getByTestId('intake-add')).toBeDisabled();
+    await page.getByTestId('flag-numb_cold').uncheck();
+    await page.getByTestId('intake-evaluated').check();
+    await page.getByTestId('intake-wb').selectOption('none');
+    await expect(page.getByTestId('pick-ankle_pumps')).toBeVisible();
+    await expect(page.getByTestId('pick-heel_raise_bilateral')).toHaveCount(0);
+    // A real text PDF, built in the test, is read by pdf.js inside the page.
+    await page.getByTestId('report-file').setInputFiles({ name: 'informe.pdf', mimeType: 'application/pdf', buffer: makePdf(['Indicaciones: 10 sesiones.', 'Dorsiflexion activa del tobillo.', 'Evitar inversion forzada.', 'Elevacion de talones bilateral.']) });
+    await expect(page.getByTestId('report-file-msg')).toContainText(/1 p[aá]gina|1 page/);
+    await expect(page.getByTestId('report-text')).toHaveValue(/Dorsiflexion activa/);
+    await page.getByTestId('report-analyse').click();
+    await expect(page.getByTestId('report-findings')).toContainText(/10 sesiones|10 sessions/);
+    await expect(page.getByTestId('pick-dorsiflexion').first()).toBeChecked();
+    await expect(page.getByTestId('pick-heel_raise_bilateral')).toBeChecked();
+    await expect(page.getByTestId('pick-inversion')).not.toBeChecked(); // mentioned with a restriction
+    await page.getByTestId('intake-save').click();
+    await page.getByTestId('intake-add').click();
+    await expect(page).toHaveURL(/#\/plan\?draft=1/);
+    await expect(page.getByTestId('plan-confirm')).not.toBeChecked();
+    await expect(page.getByRole('heading', { name: /Dorsiflexi[oó]n activa|Active dorsiflexion/ })).toBeVisible();
+    // Still gated: a draft does not unlock real capture.
+    await page.goto('/#/session/dorsiflexion?mode=camera');
+    await expect(page.getByTestId('start-session')).toBeDisabled();
+    // The report text itself is not persisted.
+    await page.goto('/#/intake');
+    await expect(page.getByTestId('intake-evaluated')).toBeChecked();
+    await expect(page.getByTestId('report-text')).toHaveValue('');
+  });
+
+  test('exercise animation and countdown setting are present', async ({ page }) => {
+    await onboard(page);
+    await page.goto('/#/exercises/heel_raise_bilateral');
+    await expect(page.getByTestId('exercise-animation')).toBeVisible();
+    await addToPlan(page, 'heel_raise_bilateral');
+    await page.goto('/#/session/heel_raise_bilateral?mode=camera');
+    await expect(page.getByTestId('countdown-note')).toContainText('5 s');
+    await page.goto('/#/settings');
+    await page.getByTestId('countdown-select').selectOption('10');
+    await page.goto('/#/session/heel_raise_bilateral?mode=camera');
+    await expect(page.getByTestId('countdown-note')).toContainText('10 s');
+  });
+
   test('accessibility: no serious or critical axe violations (light and dark)', async ({ page }) => {
     await onboard(page);
     await runDemo(page, 'dorsiflexion');
     const resultsUrl = page.url();
-    const pages = ['/', '/#/exercises', '/#/exercises/dorsiflexion', '/#/session/dorsiflexion?mode=demo', resultsUrl, '/#/dashboard', '/#/plan', '/#/settings', '/#/science', '/#/about'];
+    const pages = ['/', '/#/exercises', '/#/exercises/dorsiflexion', '/#/session/dorsiflexion?mode=demo', resultsUrl, '/#/dashboard', '/#/plan', '/#/intake', '/#/settings', '/#/science', '/#/about'];
     for (const dark of [false, true]) {
       await page.emulateMedia({ colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' });
       for (const p of pages) {

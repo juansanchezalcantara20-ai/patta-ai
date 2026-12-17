@@ -36,6 +36,8 @@ La recuperación del autor es la inspiración, no una evidencia: nada aquí se p
 | **Análisis de video grabado** | Carga un video; los fotogramas se analizan con sus tiempos reales. Reproductor interactivo sincronizado con el gráfico de la señal y los marcadores de repetición. |
 | **Modo demostración** | Una figura generada por computadora con movimiento guionizado, siempre identificada como sintética, para probar todo el flujo sin grabarte. |
 | **Biblioteca de ejercicios** | 21 ejercicios de tobillo (movilidad, banda elástica, funcionales, equilibrio) con objetivo, preparación, vista de cámara, señales medibles, limitaciones, referencias y un diagrama anatómico educativo. |
+| **Mi caso e informe** | Responde un cuestionario breve y, si quieres, deja que la app lea tu informe *en tu dispositivo* (PDF con texto o texto pegado). Lista los ejercicios que el informe menciona y arma un borrador de plan que confirmas con tu profesional. Experimental: busca palabras, no interpreta tu lesión. |
+| **Animación del movimiento y cuenta regresiva** | Una animación esquemática de cada ejercicio y una cuenta regresiva configurable antes de que la cámara empiece a medir. |
 | **Retroalimentación explicable** | Observaciones basadas en reglas, cada una con su métrica, regla, umbral, evidencia temporal y confianza. Nunca te pide exigirte más. |
 | **Dashboard analítico** | Historial, tendencias solo entre sesiones *comparables*, adherencia, dolor autorreportado, calidad de datos, vista bilateral y comparador de dos sesiones. |
 | **Exportaciones** | CSV por repetición, JSON estructurado, reportes imprimibles (sesión, histórico, fisioterapeuta) y video anotado (incluido vertical 1080×1920) con pixelado opcional del rostro. |
